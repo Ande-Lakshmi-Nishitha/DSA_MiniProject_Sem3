@@ -59,6 +59,15 @@ TreeNode* search_bst(TreeNode* root, int product_id) {
     return NULL;
 }
 
+void inorder(TreeNode* root) {
+    if (root == NULL)
+        return;
+
+    inorder(root->left);
+    printf("%d ", root->product_id);
+    inorder(root->right);
+}
+
 int load_data(const char* filename, TreeNode** root_out) {
     FILE* file = fopen(filename, "r");
     if (!file) {

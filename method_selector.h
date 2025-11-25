@@ -30,4 +30,5 @@ void display_prediction(float predicted, int algo_choice);
 // BST Functions
 TreeNode* insert_bst(TreeNode* root, Record newRecord);
 TreeNode* search_bst(TreeNode* root, int product_id);
+void inorder(TreeNode* root);
 void free_bst(TreeNode* root);

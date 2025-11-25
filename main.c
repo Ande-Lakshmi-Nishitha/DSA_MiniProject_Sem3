@@ -13,8 +13,15 @@ int main() {
     
     while(1) {
         int pid;
-        printf("Enter Product ID to analyze, or enter 0 to quit: ");
-        scanf("%d", &pid);
+        printf("The available product ids are:\n");
+        inorder(root);
+        printf("\nEnter Product ID to analyze, or enter 0 to quit: ");
+        int retval = scanf("%d", &pid);
+
+        if(retval == 0) {
+            printf("Invalid Input.\n");
+            continue;
+        }
 
         if (pid == 0) {
             printf("Exiting now.\n");
@@ -42,7 +49,7 @@ int main() {
 
         int algo = 0;
         if (mode == 1) {
-            printf("Algorithms:\n 1 - Moving Average\n 2 - Linear Regression\n 3 - Exponential Smoothing\nChoose algorithm: ");
+            printf("Algorithms:\n 1 - Moving Average (for demand that is relatively stable)\n 2 - Linear Regression{for increasing or decreasing demand)\n 3 - Exponential Smoothing (for seasonal/fluctuating demand)\nChoose algorithm: ");
             scanf("%d", &algo);
             if (algo != 1 && algo != 2 && algo != 3) {
                 printf("Invalid Choice, defaulting to auto choice.\n");
